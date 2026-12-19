@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>TODO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>TODO</h1>
+      <p id="count" aria-live="polite"></p>
+    </header>
+
+    <form id="add-form">
+      <input id="new-text" type="text" placeholder="やることを入力" aria-label="やること" maxlength="200" autocomplete="off" autofocus>
+      <input id="new-due" type="date" aria-label="期限(任意)">
+      <button type="submit" class="primary">追加</button>
+    </form>
+
+    <div id="filters" role="group" aria-label="表示の絞り込み">
+      <button type="button" data-filter="all">すべて</button>
+      <button type="button" data-filter="active">未完了</button>
+      <button type="button" data-filter="done">完了済み</button>
+    </div>
+
+    <p id="error" role="alert" hidden></p>
+    <ul id="list"></ul>
+    <p id="empty" hidden></p>
+
+    <button type="button" id="clear-done" hidden>完了済みを削除</button>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
